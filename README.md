@@ -24,5 +24,5 @@ i built this project for my embedded/ECE portfolio because i wanted to go past b
 2. test real concurrency/locking before putting `onDmaIrqSample` inside a real ISR.
 
 ## Live Wokwi Simulation (ESP32 Proxy)
-- Interactive simulation: [Open Wokwi ESP32 Demo](PASTE_YOUR_REAL_WOKWI_SHARE_LINK_HERE)
+- Interactive simulation: [Open Wokwi ESP32 Demo](https://wokwi.com/projects/483960470980305921)
 - What to test: rotate the potentiometer past threshold or press `DROP` to verify `CUTOFF` latching and `wdg` freeze (`678` in my run)[cite: 14, 17, 18].
