@@ -1,6 +1,6 @@
 # Embedded Vibration & Thermal Forensics Engine
 
-i built this project for my embedded/ECE portfolio (`p1_vt_forensics`) because i wanted to go past basic blink/sensor demos and actually see what happens *before* and *after* a fault in a machine. the idea is simple: keep a rolling history of sensor data (`200 Hz` in my desktop test), watch for shocks/heat/sensor drops, latch a safe cutoff state, and dump a CSV so i can inspect it later.
+i built this project for my embedded/ECE portfolio because i wanted to go past basic blink/sensor demos and actually see what happens *before* and *after* a fault in a machine. the idea is simple: keep a rolling history of sensor data (`200 Hz` in my desktop test), watch for shocks/heat/sensor drops, latch a safe cutoff state, and dump a CSV so i can inspect it later.
 
 ## how the files fit together
 - `ring_buffer.hpp` — fixed `128`-sample circular buffer (`0.64 s` at `200 Hz`). no `malloc`/heap growth after start, overwrites oldest data in `O(1)`.
@@ -19,6 +19,6 @@ i built this project for my embedded/ECE portfolio (`p1_vt_forensics`) because i
 - gravity removal uses `|sqrt(ax^2+ay^2+az^2) - 9.81|` (fine for quick tests, not full IMU calibration).
 - `STM32F446RE` parts here are HAL-style hooks/stubs; the live Wokwi demo uses an ESP32-style proxy because full `STM32` + `IWDG` pin sim isn't what i tested on hardware yet.
 
-## next things i want 
+## next things i want to implement:
 1. add spectral/band features for slow bearing drift.
 2. test real concurrency/locking before putting `onDmaIrqSample` inside a real ISR.
